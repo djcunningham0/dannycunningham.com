@@ -585,6 +585,17 @@ figcaption p {
     margin: 0;
 }
 
+/* code block captions sit tighter, matching image captions */
+figure .highlight,
+figure pre {
+    margin-bottom: 0;
+}
+
+figure .highlight + figcaption,
+figure pre + figcaption {
+    margin-top: 0.5rem;
+}
+
 /* Footnotes */
 sup {
     font-size: 0.75em;

@@ -182,6 +182,8 @@ It's fairly difficult to write and understand those queries.
 Fortunately, it's easy to implement PostgreSQL full text search in Ruby on Rails using the [`pg_search`](https://github.com/Casecommons/pg_search) gem.
 We just add something like this to one of our models, and `pg_search` handles the rest:
 
+<figure>
+
 ```ruby
 pg_search_scope :search_by_anything,
     against: {
@@ -196,6 +198,7 @@ pg_search_scope :search_by_anything,
     using: {tsearch: {prefix: true, dictionary: "english"}}
 ```
 <figcaption>Example search scope using the pg_search gem.</figcaption>
+</figure>
 
 In that example, we're telling PostgreSQL to search across multiple columns (name, number, etc.) and that some columns are more important than others.
 An "A" weight is more important than a "B" weight, and so on, so a match in the "name" column is more important than a match in the "brand" column.

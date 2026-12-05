@@ -22,6 +22,8 @@ Now we'll leverage that methodology to find the search configuration that achiev
 In order to keep things tractable, we'll focus on optimizing the performance of our current PostgreSQL full text search implementation--we won't explore brand new methodologies (yet).
 Specifically, we're using the `pg_search` Ruby gem (see [Part 1]({{< relref "posts/2025-06-26-chicago-tool-library-search-1/#search-implementation-in-circulate-pg_search" >}}) for more details), which is implemented like this:
 
+<figure>
+
 ```ruby
 pg_search_scope :search_by_anything,
   against: {
@@ -35,13 +37,15 @@ pg_search_scope :search_by_anything,
   },
   using: {tsearch: {prefix: true, dictionary: "english"}}
 ```
-
 <figcaption>Our current `pg_search` configuration.</figcaption>
+</figure>
 
 The `pg_search` [documentation](https://github.com/Casecommons/pg_search?tab=readme-ov-file) shows quite a few configuration options we're not currently using.
 Most importantly, we can add additional techniques.
 **Trigram search** (or trigram matching) is the most promising for our use case[^1].
 It calculates similarity between two words by counting the number of three-letter sequences (called trigrams) that they share.
+
+<figure>
 
 ```
 sander -> [s, sa, san, and, nde, der, er, r]
@@ -49,10 +53,10 @@ sandpaper -> [s, sa, san, and, ndp, dpa, pap, ape, per, er, r]
 --> 13 distinct trigrams, 6 shared
 --> similarity = 6 / 13 = 0.46
 ```
-
 <figcaption>
     An example of trigram similarity with medium similarity.
 </figcaption>
+</figure>
 
 One advantage of trigram search is that it naturally handles some typos and misspellings.
 If I make a typo and search for "hamer", a trigram search will return results for "hammer" because it has high trigram similarity with my query.
@@ -91,6 +95,8 @@ Now the plan is to iterate through a bunch of combinations of those parameters a
 The `pg_search` Ruby code is just executing a PostgreSQL query under the hood.
 Instead of modifying the Ruby code in the tool library app, we can execute a SQL query on the database:
 
+<figure>
+
 ```sql
 SELECT *,
   ts_rank(
@@ -107,11 +113,11 @@ WHERE
   ) @@ to_tsquery('english', '<QUERY>:*')  -- :* enables prefix search
 ORDER BY rank DESC
 ```
-
 <figcaption>
     This PostgreSQL query is equivalent to our Ruby `pg_search_scope` definition above.
     It looks uglier, but it'll be easier to work with.
 </figcaption>
+</figure>
 
 Each additional parameter, including adding trigram search, involves adding to or modifying parts of that query.
 I wrote a Python function to construct and execute the query for any possible combination of parameters ([here](https://github.com/djcunningham0/ctl_search/blob/9f839e56452a6bd7d2e52b21d3fde637fe8bad0f/app/sql.py#L44-L128)).

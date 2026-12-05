@@ -122,6 +122,7 @@ So we've considered taking a more manual approach.
 
 It would be straightforward to create and consume a configuration table like this:
 
+<figure>
 
 ```
 | search term | item to boost | boost amount |
@@ -130,11 +131,11 @@ It would be straightforward to create and consume a configuration table like thi
 | router      | router        |         1.75 |
 | ...         | ...           |          ... |
 ```
-
 <figcaption>
     Example of how we might configure targeted search result boosting.
     With this configuration, we could move specific results higher (or lower) for specific queries.
 </figcaption>
+</figure>
 
 With that configuration, we could easily target specific search terms that are known to have poor results.
 It would be effective for simple examples like the ones I described, but there are pros and cons to this solution.
