@@ -558,6 +558,15 @@ tr:last-child td {
     font-size: 1.1em;
 }
 
+/* Math */
+mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.25rem;
+}
+
 /* Images */
 img,
 video {
