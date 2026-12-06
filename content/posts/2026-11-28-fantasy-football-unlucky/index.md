@@ -12,7 +12,11 @@ description = """
 +++
 
 <figure>
-<img src="nobody_cares.jpg" style="max-width: 400px" alt="Blue meme illustration of a smiling man in a suit giving a thumbs up, captioned &quot;THIS JUST IN: NOBODY CARES ABOUT YOUR FANTASY FOOTBALL TEAM!&quot;">
+<img
+    src="nobody_cares.jpg"
+    style="max-width: min(400px, 100%)"
+    alt="Blue meme illustration of a smiling man in a suit giving a thumbs up, captioned &quot;THIS JUST IN: NOBODY CARES ABOUT YOUR FANTASY FOOTBALL TEAM!&quot;"
+>
 </figure>
 
 It's true: no one cares except me.

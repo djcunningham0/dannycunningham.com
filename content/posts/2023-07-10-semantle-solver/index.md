@@ -35,7 +35,7 @@ The game has a very simple interface.
 You simply enter a word into a text box, then it'll tell you how "close" your guess was to the secret word.
 
 <figure>
-<img src="guess_screen.png" style="max-width: 650px;">
+<img src="guess_screen.png" style="max-width: min(650px, 100%);">
 <figcaption>The basic game interface.</figcaption>
 </figure>
 
@@ -43,7 +43,7 @@ It's hard!
 Here are my results from a recent game, where it took me 11 guesses to get the right answer ("person"):
 
 <figure>
-<img src="my_guesses.png" style="max-width: 650px;">
+<img src="my_guesses.png" style="max-width: min(650px, 100%);">
 <figcaption>
     An example game that I played.
     11 guesses is a pretty good result.
@@ -71,7 +71,7 @@ Actually, it works _surprisingly well._
 Here's the solver playing the same game as above:
 
 <figure>
-<img src="solver_guesses.png" style="max-width: 650px;">
+<img src="solver_guesses.png" style="max-width: min(650px, 100%);">
 <figcaption>
     The solver's guesses in the same game that took me 11 tries (screenshot from Semantle).
 </figcaption>
