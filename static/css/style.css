@@ -566,6 +566,7 @@ video {
     height: auto;
     display: block;
     margin: 0 auto;
+    box-sizing: border-box;
 }
 
 figure {
