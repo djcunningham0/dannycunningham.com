@@ -2,7 +2,7 @@
 title = "Semantle Solver"
 subtitle = "Using word embeddings to beat Semantle"
 date = 2023-07-10
-tags = []
+tags = ["projects", "NLP"]
 draft = false
 description = """
   Wordle spinoffs are all the rage.
