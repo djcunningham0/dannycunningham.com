@@ -767,6 +767,12 @@ article img:not(.about-photo):not(.sidebar-photo):hover {
 }
 
 /* Metric Cards */
+.goal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
 .mc {
     background: var(--white);
     border: 1px solid var(--border-color);
@@ -828,4 +834,12 @@ article img:not(.about-photo):not(.sidebar-photo):hover {
     font-size: 12px;
     color: var(--text-secondary);
     margin: 0;
+}
+
+@media (max-width: 600px) {
+    .goal-grid {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+        margin: 0 auto;
+    }
 }

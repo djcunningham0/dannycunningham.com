@@ -192,7 +192,7 @@ He ate more donuts (16) _and_ had a better elapsed time (2:03:44) than me.
 So how'd I do relative to my goals? Here are the details, using my [Strava activity](https://www.strava.com/activities/19272612367) for the speed and timing estimates:
 
 <figure>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+<div class="goal-grid">
   <div class="mc">
     <h4>Donuts eaten</h4><p class="dir">higher better</p>
     <p><span class="val">14</span> <span class="lbl">actual</span></p>
