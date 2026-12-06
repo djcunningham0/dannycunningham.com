@@ -106,7 +106,7 @@ It's basically triangulating to the correct solution, and it's doing so much mor
 <figure>
 <img src="expected_vs_actual_solver.png">
 <figcaption>
-  How I expected the solver to reach the solution (left) vs. how it actually did (right), demonstrated in a 2D vector space.
+  How I expected the solver to reach the solution (left) vs. how it actually did (right), demonstrated in a 2D vector space where the red point represents the solution and arrows point to each subsequent guess.
   It's more efficient than I expected, but it plays the game very differently than a human.
 </figure>
 
